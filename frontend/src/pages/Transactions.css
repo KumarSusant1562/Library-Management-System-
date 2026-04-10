@@ -1,0 +1,244 @@
+.transactions-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px;
+  min-height: calc(100vh - 80px);
+}
+
+.transactions-header {
+  margin-bottom: 35px;
+  animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.transactions-header h1 {
+  color: white;
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.filter-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  color: #667eea;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.filter-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  background: white;
+  border-color: white;
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.filter-btn.active:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(102, 126, 234, 0.5);
+}
+
+.transactions-table-container {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  overflow-x: auto;
+  transition: all 0.3s ease;
+}
+
+.transactions-table-container:hover {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transactions-table thead {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+  border-radius: 12px;
+}
+
+.transactions-table th {
+  padding: 18px;
+  text-align: left;
+  font-weight: 800;
+  color: #333;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  border-bottom: 3px solid rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.transactions-table td {
+  padding: 18px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.transactions-table tbody tr {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.transactions-table tbody tr:hover {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.05), rgba(118, 75, 162, 0.05));
+  transform: scale(1.01);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.overdue-row {
+  background: linear-gradient(135deg, #fef2f2, #fee2e2) !important;
+  animation: pulseRow 2s infinite;
+}
+
+@keyframes pulseRow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.9; }
+}
+
+.book-cell {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.book-cell img {
+  width: 55px;
+  height: 75px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.book-cell:hover img {
+  transform: scale(1.1) rotate(-2deg);
+}
+
+.book-title {
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+.book-author {
+  font-size: 13px;
+  color: #667eea;
+  font-weight: 600;
+}
+
+.member-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.member-name {
+  font-weight: 700;
+  color: #333;
+  font-size: 15px;
+}
+
+.member-email {
+  font-size: 13px;
+  color: #666;
+  font-weight: 500;
+}
+
+.overdue-text {
+  color: #ef4444;
+  font-weight: 800;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.fine-cell {
+  color: #ef4444;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 80px 20px;
+  color: #999;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .transactions-table-container {
+    overflow-x: auto;
+  }
+
+  .transactions-table {
+    min-width: 800px;
+  }
+}
+
+@media (max-width: 768px) {
+  .transactions-container {
+    padding: 20px 15px;
+  }
+
+  .transactions-header h1 {
+    font-size: 24px;
+  }
+
+  .transactions-table-container {
+    padding: 15px;
+  }
+
+  .transactions-table th,
+  .transactions-table td {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .book-cell img {
+    width: 40px;
+    height: 55px;
+  }
+
+  .book-title {
+    font-size: 14px;
+  }
+}
