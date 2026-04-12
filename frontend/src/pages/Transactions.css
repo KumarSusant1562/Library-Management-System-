@@ -241,4 +241,23 @@
   .book-title {
     font-size: 14px;
   }
+
+  .filter-controls {
+    gap: 10px;
+  }
+
+  .filter-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .transactions-table-container {
+    padding: 12px;
+  }
+
+  .transactions-header {
+    margin-bottom: 24px;
+  }
 }

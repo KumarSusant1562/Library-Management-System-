@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useContext, useCallback } from 'react';
+import { Link } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import API from '../api/axios';
 import Navbar from '../components/Navbar';
@@ -16,6 +17,20 @@ const Dashboard = () => {
   const [recentTransactions, setRecentTransactions] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const dueSoonTransactions = recentTransactions
+    .filter(transaction => transaction.status === 'issued')
+    .sort((left, right) => new Date(left.dueDate) - new Date(right.dueDate))
+    .slice(0, 3);
+
+  const categorySummary = recommendations.reduce((summary, book) => {
+    summary[book.category] = (summary[book.category] || 0) + 1;
+    return summary;
+  }, {});
+
+  const topCategories = Object.entries(categorySummary)
+    .sort((left, right) => right[1] - left[1])
+    .slice(0, 3);
+
   const fetchDashboardData = useCallback(async () => {
     try {
       const [booksRes, transactionsRes, recommendationsRes] = await Promise.all([
@@ -24,8 +39,9 @@ const Dashboard = () => {
         API.get(`/recommendations/${user._id}`)
       ]);
 
-      const books = booksRes.data;
-      const transactions = transactionsRes.data;
+      const books = Array.isArray(booksRes.data) ? booksRes.data : [];
+      const transactions = Array.isArray(transactionsRes.data) ? transactionsRes.data : [];
+      const recommendedBooks = Array.isArray(recommendationsRes.data) ? recommendationsRes.data : [];
 
       setStats({
         totalBooks: books.length,
@@ -35,7 +51,7 @@ const Dashboard = () => {
       });
 
       setRecentTransactions(transactions.slice(0, 5));
-      setRecommendations(recommendationsRes.data.slice(0, 4));
+      setRecommendations(recommendedBooks.slice(0, 4));
     } catch (error) {
       console.error('Error fetching dashboard data:', error);
     } finally {
@@ -65,6 +81,45 @@ const Dashboard = () => {
         <div className="dashboard-header">
           <h1>Welcome back, {user?.name}! 👋</h1>
           <p>Here's what's happening with your library account</p>
+        </div>
+
+        <div className="dashboard-hero">
+          <div className="hero-panel hero-panel-primary">
+            <span className="hero-kicker">Today at a glance</span>
+            <h2>Your library activity is live and ready.</h2>
+            <p>
+              Use the quick actions to browse books, check borrowed items, and get back to the books you care about.
+            </p>
+            <div className="quick-actions">
+              <Link to="/books" className="quick-action-btn primary">Browse Books</Link>
+              <Link to="/my-books" className="quick-action-btn secondary">My Books</Link>
+              {user?.role === 'admin' && (
+                <Link to="/transactions" className="quick-action-btn secondary">Transactions</Link>
+              )}
+            </div>
+          </div>
+
+          <div className="hero-panel hero-panel-secondary">
+            <span className="hero-kicker">Snapshot</span>
+            <div className="snapshot-grid">
+              <div>
+                <strong>{recentTransactions.length}</strong>
+                <span>Recent actions</span>
+              </div>
+              <div>
+                <strong>{dueSoonTransactions.length}</strong>
+                <span>Due soon</span>
+              </div>
+              <div>
+                <strong>{topCategories.length}</strong>
+                <span>Preferred categories</span>
+              </div>
+              <div>
+                <strong>{recommendations.length}</strong>
+                <span>Suggestions</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div className="stats-grid">
@@ -108,7 +163,7 @@ const Dashboard = () => {
               <div className="recommendations-grid">
                 {recommendations.map(book => (
                   <div key={book._id} className="recommendation-card">
-                    <img src={book.coverImage} alt={book.title} />
+                    <img src={book.coverImage} alt={book.title} loading="lazy" />
                     <h4>{book.title}</h4>
                     <p>{book.author}</p>
                     <span className="category-badge">{book.category}</span>
@@ -135,6 +190,48 @@ const Dashboard = () => {
               </div>
             ) : (
               <p className="no-data">No recent activity</p>
+            )}
+          </div>
+        </div>
+
+        <div className="dashboard-grid dashboard-grid-bottom">
+          <div className="dashboard-section">
+            <h2>⏰ Due Soon</h2>
+            {dueSoonTransactions.length > 0 ? (
+              <div className="due-list">
+                {dueSoonTransactions.map(transaction => (
+                  <div key={transaction._id} className="due-item">
+                    <div>
+                      <h4>{transaction.book?.title}</h4>
+                      <p>{transaction.book?.author}</p>
+                    </div>
+                    <span className="due-date-pill">
+                      {new Date(transaction.dueDate).toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric'
+                      })}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="no-data">No active loans are close to their due date.</p>
+            )}
+          </div>
+
+          <div className="dashboard-section">
+            <h2>🏷️ Top Categories</h2>
+            {topCategories.length > 0 ? (
+              <div className="category-list">
+                {topCategories.map(([category, count]) => (
+                  <div key={category} className="category-row">
+                    <span>{category}</span>
+                    <strong>{count}</strong>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="no-data">Borrow books to build a reading profile.</p>
             )}
           </div>
         </div>

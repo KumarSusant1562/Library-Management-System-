@@ -80,6 +80,7 @@ const MyBooks = () => {
                     src={transaction.book?.coverImage}
                     alt={transaction.book?.title}
                     className="book-thumbnail"
+                    loading="lazy"
                   />
                   
                   <div className="book-details">
@@ -135,6 +136,7 @@ const MyBooks = () => {
                     src={transaction.book?.coverImage}
                     alt={transaction.book?.title}
                     className="history-thumbnail"
+                    loading="lazy"
                   />
                   
                   <div className="history-details">

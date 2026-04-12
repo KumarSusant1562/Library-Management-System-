@@ -10,6 +10,7 @@ const Books = () => {
   const [filteredBooks, setFilteredBooks] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('');
+  const [availabilityFilter, setAvailabilityFilter] = useState('all');
   const [categories, setCategories] = useState([]);
   const [showAddModal, setShowAddModal] = useState(false);
   const [showDetailsModal, setShowDetailsModal] = useState(false);
@@ -60,8 +61,16 @@ const Books = () => {
       filtered = filtered.filter(book => book.category === categoryFilter);
     }
 
+    if (availabilityFilter === 'available') {
+      filtered = filtered.filter(book => book.isAvailable);
+    }
+
+    if (availabilityFilter === 'unavailable') {
+      filtered = filtered.filter(book => !book.isAvailable);
+    }
+
     setFilteredBooks(filtered);
-  }, [books, searchTerm, categoryFilter]);
+  }, [books, searchTerm, categoryFilter, availabilityFilter]);
 
   useEffect(() => {
     fetchBooks();
@@ -78,10 +87,29 @@ const Books = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      if (Number(formData.availableCopies) > Number(formData.totalCopies)) {
+        alert('Available copies cannot exceed total copies');
+        return;
+      }
+
+      const payload = {
+        title: formData.title,
+        author: formData.author,
+        isbn: formData.isbn,
+        category: formData.category,
+        description: formData.description,
+        publisher: formData.publisher,
+        publishedYear: formData.publishedYear,
+        totalCopies: Number(formData.totalCopies),
+        availableCopies: Number(formData.availableCopies),
+        shelf: formData.shelf,
+        coverImage: formData.coverImage
+      };
+
       if (editingBook) {
-        await API.put(`/books/${editingBook._id}`, formData);
+        await API.put(`/books/${editingBook._id}`, payload);
       } else {
-        await API.post('/books', formData);
+        await API.post('/books', payload);
       }
       
       setShowAddModal(false);
@@ -95,7 +123,19 @@ const Books = () => {
 
   const handleEdit = (book) => {
     setEditingBook(book);
-    setFormData(book);
+    setFormData({
+      title: book.title || '',
+      author: book.author || '',
+      isbn: book.isbn || '',
+      category: book.category || '',
+      description: book.description || '',
+      publisher: book.publisher || '',
+      publishedYear: book.publishedYear || '',
+      totalCopies: book.totalCopies ?? 1,
+      availableCopies: book.availableCopies ?? 1,
+      shelf: book.shelf || '',
+      coverImage: book.coverImage || ''
+    });
     setShowAddModal(true);
   };
 
@@ -186,6 +226,16 @@ const Books = () => {
               ))}
             </select>
 
+            <select
+              value={availabilityFilter}
+              onChange={(e) => setAvailabilityFilter(e.target.value)}
+              className="category-select"
+            >
+              <option value="all">All Availability</option>
+              <option value="available">Available Only</option>
+              <option value="unavailable">Unavailable Only</option>
+            </select>
+
             {user?.role === 'admin' && (
               <button
                 onClick={() => {
@@ -208,7 +258,7 @@ const Books = () => {
               className="book-card"
               onClick={() => openBookDetails(book)}
             >
-              <img src={book.coverImage} alt={book.title} className="book-cover" />
+              <img src={book.coverImage} alt={book.title} className="book-cover" loading="lazy" />
               
               <div className="book-info">
                 <h3>{book.title}</h3>
@@ -421,6 +471,7 @@ const Books = () => {
                   src={selectedBook.coverImage}
                   alt={selectedBook.title}
                   className="details-cover"
+                  loading="lazy"
                 />
 
                 <div className="details-info">

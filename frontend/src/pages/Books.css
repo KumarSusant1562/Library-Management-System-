@@ -27,6 +27,7 @@
   display: flex;
   gap: 16px;
   flex-wrap: wrap;
+  align-items: stretch;
 }
 
 .search-input,
@@ -41,6 +42,10 @@
   flex: 1;
   min-width: 220px;
   transition: all 0.3s ease;
+}
+
+.books-controls .category-select {
+  flex: 0 1 220px;
 }
 
 .search-input:focus,
@@ -483,6 +488,15 @@
     gap: 15px;
   }
 
+  .books-controls > * {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .add-book-btn {
+    width: 100%;
+  }
+
   .book-cover {
     height: 240px;
   }
@@ -501,5 +515,13 @@
 
   .form-row {
     grid-template-columns: 1fr;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .book-actions {
+    flex-direction: column;
   }
 }

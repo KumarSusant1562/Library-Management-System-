@@ -105,7 +105,7 @@ const Transactions = () => {
                 <tr key={transaction._id} className={isOverdue(transaction.dueDate, transaction.status) ? 'overdue-row' : ''}>
                   <td>
                     <div className="book-cell">
-                      <img src={transaction.book?.coverImage} alt={transaction.book?.title} />
+                      <img src={transaction.book?.coverImage} alt={transaction.book?.title} loading="lazy" />
                       <div>
                         <div className="book-title">{transaction.book?.title}</div>
                         <div className="book-author">{transaction.book?.author}</div>

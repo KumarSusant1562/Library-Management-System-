@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import './Navbar.css';
 
@@ -23,19 +23,19 @@ const Navbar = () => {
         </div>
 
         <div className="navbar-links">
-          <Link to="/dashboard" className="nav-link">
+          <NavLink to="/dashboard" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <span>🏠</span> Dashboard
-          </Link>
-          <Link to="/books" className="nav-link">
+          </NavLink>
+          <NavLink to="/books" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <span>📖</span> Books
-          </Link>
-          <Link to="/my-books" className="nav-link">
+          </NavLink>
+          <NavLink to="/my-books" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
             <span>📚</span> My Books
-          </Link>
+          </NavLink>
           {user?.role === 'admin' && (
-            <Link to="/transactions" className="nav-link">
+            <NavLink to="/transactions" className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
               <span>📊</span> Transactions
-            </Link>
+            </NavLink>
           )}
         </div>
 

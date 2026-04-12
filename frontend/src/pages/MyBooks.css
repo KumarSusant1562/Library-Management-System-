@@ -304,4 +304,24 @@
     flex-direction: column;
     gap: 5px;
   }
+
+  .section {
+    padding: 22px;
+  }
+
+  .book-item {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .transaction-info {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .book-item,
+  .history-item {
+    padding: 18px;
+  }
 }

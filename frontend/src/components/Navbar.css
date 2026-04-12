@@ -55,6 +55,7 @@
   gap: 8px;
   flex: 1;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .nav-link {
@@ -70,6 +71,7 @@
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+  white-space: nowrap;
 }
 
 .nav-link::before {
@@ -183,15 +185,22 @@
   .navbar-container {
     padding: 10px 15px;
     flex-wrap: wrap;
+    gap: 12px;
   }
 
   .navbar-links {
     order: 3;
     width: 100%;
-    justify-content: space-around;
+    justify-content: flex-start;
+    overflow-x: auto;
     margin-top: 10px;
     padding-top: 10px;
     border-top: 1px solid #e0e0e0;
+    scrollbar-width: none;
+  }
+
+  .navbar-links::-webkit-scrollbar {
+    display: none;
   }
 
   .nav-link {
@@ -205,5 +214,23 @@
 
   .user-info {
     display: none;
+  }
+
+  .navbar-user {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .navbar-logo {
+    font-size: 20px;
+  }
+
+  .logo-icon {
+    font-size: 30px;
+  }
+
+  .logout-btn {
+    padding: 10px 16px;
   }
 }

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { protect } = require('../middleware/auth');
 
 // Generate JWT Token
 const generateToken = (id) => {
@@ -29,6 +30,10 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ message: 'User already exists' });
     }
 
+    if (role && role !== 'member') {
+      return res.status(403).json({ message: 'Privileged roles cannot be assigned during registration' });
+    }
+
     // Create user
     const user = await User.create({
       name: normalizedName,
@@ -36,7 +41,7 @@ router.post('/register', async (req, res) => {
       password,
       phone,
       address,
-      role: role || 'member'
+      role: 'member'
     });
 
     if (user) {
@@ -87,20 +92,8 @@ router.post('/login', async (req, res) => {
 // @route   GET /api/auth/me
 // @desc    Get current user
 // @access  Private
-router.get('/me', async (req, res) => {
-  try {
-    const token = req.headers.authorization?.split(' ')[1];
-    if (!token) {
-      return res.status(401).json({ message: 'Not authorized' });
-    }
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(decoded.id).select('-password');
-    
-    res.json(user);
-  } catch (error) {
-    res.status(401).json({ message: 'Not authorized' });
-  }
+router.get('/me', protect, async (req, res) => {
+  res.json(req.user);
 });
 
 module.exports = router;
